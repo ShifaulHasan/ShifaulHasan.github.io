@@ -195,8 +195,8 @@ h2.center::after{content:"";display:block;width:44px;height:3px;margin:12px auto
 .cert button.thumb{width:calc(100% + 12px);padding:0;cursor:zoom-in;font:inherit;display:block}
 .cert button.thumb:focus-visible{outline:3px solid var(--cool)}
 .plink{margin-top:10px}
-dialog#lightbox{border:none;border-radius:14px;padding:0;max-width:min(920px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
-dialog#lightbox::backdrop{background:rgba(5,12,15,.78);backdrop-filter:blur(3px)}
+dialog.modal{border:none;border-radius:14px;padding:0;max-width:min(920px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+dialog.modal::backdrop{background:rgba(5,12,15,.78);backdrop-filter:blur(3px)}
 .lb-body{padding:22px;position:relative}
 .lb-body h3{font-size:1.2rem;margin:0 44px 14px 0}
 .lb-body img{display:block;max-width:100%;max-height:70vh;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff}
@@ -221,3 +221,16 @@ dialog#lightbox::backdrop{background:rgba(5,12,15,.78);backdrop-filter:blur(3px)
 .pub .abstract{margin-top:10px;color:var(--ink);font-size:.95rem;max-width:46em}
 .pub .abstract b{font-weight:500}
 .skills dd{align-items:flex-start;align-content:flex-start}
+
+button.verify{background:none;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.demo-grid video,.demo-grid img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;margin:0;border:1px solid var(--line);border-radius:8px}
+.demo-grid video{background:#000}
+.demo-grid img{background:#fff}
+@media (max-width:760px){.demo-grid{grid-template-columns:1fr}}
+.lb-body img{cursor:zoom-in}
+dialog.zoom{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:none;background:transparent}
+dialog.zoom[open]{display:grid;place-items:center}
+dialog.zoom::backdrop{background:rgba(5,12,15,.94)}
+dialog.zoom img{max-width:96vw;max-height:94vh;width:auto;height:auto;object-fit:contain;border-radius:6px;background:#fff;cursor:zoom-out}
+dialog.zoom .lb-close{position:fixed;top:16px;right:16px;background:var(--card);z-index:1}

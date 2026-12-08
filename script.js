@@ -14,7 +14,8 @@ const CERTS = [
   { cat:"event", title:"Project showcase, IUBAT IGNITRON 25.1", issuer:"Department of EEE and IUBAT Robotics Club, IUBAT",
     meta:"1 August 2025 · Certificate of participation",
     desc:"Presented the group project Automatic Railway Gate Control System in the Project Showcasing segment of IUBAT IGNITRON 25.1.",
-    img:"IUBAT_IGNITRON_Certificate.jpeg", pdf:"IUBAT_IGNITRON_Certificate.pdf", links:[] },
+    img:"IUBAT_IGNITRON_Certificate.jpeg", pdf:"IUBAT_IGNITRON_Certificate.pdf", links:[],
+    demo:{ title:"Automatic Railway Gate Control System", image:"projects/railway-gate-control.jpg", video:"projects/railway-gate-control-demo.mp4" } },
   { cat:"course", file:"python-django-edge", title:"Python (Django) training", issuer:"Jagannath University CSE · EDGE Project, Bangladesh Computer Council (ICT Division)",
     meta:"Nov 2024 – Jun 2025 · 80 hours · issued 22 July 2025",
     desc:"Completed an 80-hour training on web development with Python and Django, conducted by the Department of CSE, Jagannath University under the EDGE Project.",
@@ -71,6 +72,30 @@ function openBox(c) {
 box.addEventListener("click", e => { if (e.target === box) box.close(); });
 box.querySelector(".lb-close").addEventListener("click", () => box.close());
 
+const demoBox = document.getElementById("demo-box");
+const demoVideo = demoBox.querySelector("video");
+function openDemo(d) {
+  demoBox.querySelector("h3").textContent = d.title;
+  const im = demoBox.querySelector("img");
+  im.src = d.image; im.alt = d.title + " project photo";
+  demoVideo.src = d.video;
+  demoBox.showModal();
+}
+demoBox.addEventListener("click", e => { if (e.target === demoBox) demoBox.close(); });
+demoBox.querySelector(".lb-close").addEventListener("click", () => demoBox.close());
+demoBox.addEventListener("close", () => { demoVideo.pause(); demoVideo.removeAttribute("src"); demoVideo.load(); });
+
+const zoomBox = document.getElementById("zoom-box");
+const zoomImg = zoomBox.querySelector("img");
+function openZoom(img) {
+  zoomImg.src = img.src;
+  zoomImg.alt = img.alt;
+  zoomBox.showModal();
+}
+zoomBox.addEventListener("click", () => zoomBox.close());
+demoBox.querySelector("img").addEventListener("click", e => openZoom(e.currentTarget));
+box.querySelector("img").addEventListener("click", e => openZoom(e.currentTarget));
+
 function renderCerts(cat) {
   grid.innerHTML = "";
   CERTS.filter(c => cat === "all" || c.cat === cat).forEach(c => {
@@ -86,10 +111,12 @@ function renderCerts(cat) {
       <div class="cert-links">
         ${c.pdfUrl ? `<a class="verify" href="${c.pdfUrl}" target="_blank" rel="noopener">View certificate (PDF)</a>` : ""}
         ${(c.links || []).map(([u, l]) => `<a class="verify" href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")}
-      </div>`;
+      </div>
+      ${c.demo ? `<div class="cert-links"><button type="button" class="verify demo-btn">Project demo ▶</button></div>` : ""}`;
     const t = el.querySelector(".thumb");
     t.querySelector("img").addEventListener("error", () => { t.classList.add("noimg"); t.querySelector("img").remove(); });
     t.addEventListener("click", () => openBox(c));
+    if (c.demo) el.querySelector(".demo-btn").addEventListener("click", () => openDemo(c.demo));
     grid.appendChild(el);
   });
 }
