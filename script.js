@@ -1,5 +1,9 @@
 const W = "http://www.banglasoftcomputer.com";
 const CERTS = [
+  { cat:"course", file:"structuring-article-correctly-certificate", title:"Structuring your article correctly", issuer:"Elsevier Researcher Academy",
+    meta:"15 December 2026 · Online module",
+    desc:"Certificate of completion for the online module on structuring a research article correctly.",
+    links:[] },
   { cat:"course", file:"using-generative-ai-manuscript-preparation-certificate", title:"Using Generative AI in Manuscript Preparation", issuer:"Elsevier Researcher Academy",
     meta:"2 November 2026 · Online module",
     desc:"Certificate of completion for the online module on using generative AI in manuscript preparation, presented by Dr. Inez van Korlaar.", links:[] },
@@ -210,20 +214,16 @@ document.querySelectorAll("[data-count]").forEach(el => counters.observe(el));
 const reveal = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
 }), { threshold: .12 });
-document.querySelectorAll(".pub, .project, .timeline .item, .edu-card, .cv-card, .skills, .intro, section h2").forEach(el => {
+document.querySelectorAll(".pub, .project, .timeline .item, .edu-card, .cv-card, .about-copy, .about-photo, .intro, section h2").forEach(el => {
   el.classList.add("reveal"); reveal.observe(el);
 });
 
 const hero = document.getElementById("hero");
-const ring = document.querySelector(".ring");
 if (!still) hero.addEventListener("mousemove", e => {
   const r = hero.getBoundingClientRect();
   hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
   hero.style.setProperty("--my", (e.clientY - r.top) + "px");
-  const px = (e.clientX / innerWidth - .5), py = (e.clientY / innerHeight - .5);
-  ring.style.transform = `rotateY(${px * 14}deg) rotateX(${-py * 14}deg)`;
 });
-hero.addEventListener("mouseleave", () => (ring.style.transform = ""));
 
 const bar = document.getElementById("progress");
 const topBtn = document.getElementById("top-btn");
@@ -309,4 +309,384 @@ document.addEventListener("click", async e => {
   addEventListener("resize", size);
   document.getElementById("theme").addEventListener("click", () => setTimeout(() => { readColor(); if (still) frame(); }, 30));
   readColor(); size(); frame();
+})();
+
+(function () {
+  const term = document.getElementById("term");
+  if (!term) return;
+  const rows = [
+    ["$", "python tase_pipeline.py", true],
+    ["load", "HAM10000 · 10,015 dermoscopic images"],
+    ["classes", "7"],
+    ["backbones", "7 × EfficientNetV2, fine-tuned"],
+    ["attention", "triplet (soft, channel, squeeze-excitation)"],
+    ["fusion", "Cohen's Kappa proportioned averaging"],
+    ["explain", "Grad-CAM"]
+  ];
+  const line = r => r[2] ? `<div class="ln"><span class="p">${r[0]}</span> <span class="c">${r[1]}</span></div>` : `<div class="ln"><span class="k">${r[0].padEnd(11, " ")}</span><span class="v">${r[1]}</span></div>`;
+  const label = t => `<span class="k">${t.padEnd(11, " ")}</span>`;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let on = false, busy = false;
+  if (still) {
+    term.innerHTML = rows.map(line).join("") + `<div class="ln">${label("accuracy")}<span class="ok">94.44% ✓</span></div>`;
+    return;
+  }
+  async function play() {
+    busy = true;
+    term.innerHTML = "";
+    for (const r of rows) {
+      if (!on) { busy = false; return; }
+      term.insertAdjacentHTML("beforeend", line(r));
+      await sleep(r[2] ? 700 : 420);
+    }
+    term.insertAdjacentHTML("beforeend", `<div class="ln">${label("evaluate")}<span class="meter"><i></i></span></div>`);
+    const fill = term.querySelector(".meter i");
+    await sleep(60);
+    fill.style.width = "100%";
+    await sleep(1500);
+    term.insertAdjacentHTML("beforeend", `<div class="ln">${label("accuracy")}<span class="ok"><b id="acc">0.00</b>% ✓</span></div>`);
+    const acc = term.querySelector("#acc"), t0 = performance.now();
+    await new Promise(done => (function step(t) {
+      const p = Math.min((t - t0) / 1200, 1);
+      acc.textContent = (94.44 * (1 - Math.pow(1 - p, 3))).toFixed(2);
+      if (p < 1) requestAnimationFrame(step); else done();
+    })(t0));
+    busy = false;
+  }
+  async function loop() {
+    while (on) {
+      await play();
+      if (!on) break;
+      await sleep(6000);
+    }
+  }
+  new IntersectionObserver(es => {
+    const visible = es[0].isIntersecting;
+    if (visible && !on) { on = true; if (!busy) loop(); }
+    else if (!visible) on = false;
+  }, { threshold: .3 }).observe(term);
+})();
+
+(function () {
+  const cam = document.getElementById("cam");
+  if (!cam) return;
+  let hover = false, visible = false;
+  const place = (x, y) => { cam.style.setProperty("--x", x + "px"); cam.style.setProperty("--y", y + "px"); };
+  const rect = () => cam.getBoundingClientRect();
+  place(rect().width * .52, rect().height * .5);
+  cam.addEventListener("pointermove", e => { hover = true; const r = rect(); place(e.clientX - r.left, e.clientY - r.top); });
+  cam.addEventListener("pointerleave", () => { hover = false; });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cam);
+  if (still) return;
+  (function drift(t) {
+    if (visible && !hover) {
+      const r = rect();
+      place(r.width * (.5 + .3 * Math.sin(t / 1700)), r.height * (.5 + .26 * Math.sin(t / 1100 + 1)));
+    }
+    requestAnimationFrame(drift);
+  })(0);
+})();
+
+const palette = document.getElementById("palette");
+const palInput = document.getElementById("pal-input");
+const palList = document.getElementById("pal-list");
+const sectionNames = { research: "Research", projects: "Projects", experience: "Experience", education: "Education", certificates: "Certificates", skills: "Skills", cv: "CV", contact: "Contact" };
+const commands = [
+  ...Object.keys(sectionNames).map(id => ({ label: "Go to " + sectionNames[id], hint: "Section", run: () => { location.hash = "#" + id; } })),
+  { label: "Switch light or dark theme", hint: "Action", run: () => document.getElementById("theme").click() },
+  { label: "Download Academic CV", hint: "Action", run: () => window.open("Academic_CV_Shifaul.pdf", "_blank") },
+  { label: "Copy email address", hint: "Action", run: () => document.getElementById("copy").click() },
+  { label: "Save my contact", hint: "Action", run: () => document.getElementById("save-contact").click() },
+  { label: "Open GitHub", hint: "Link", run: () => window.open("https://github.com/ShifaulHasan", "_blank") },
+  { label: "Open LinkedIn", hint: "Link", run: () => window.open("https://www.linkedin.com/in/md-shifaul-hasan-3a4095203/", "_blank") },
+  { label: "Open Google Scholar", hint: "Link", run: () => window.open("https://scholar.google.com/citations?user=xDYj4gUAAAAJ", "_blank") },
+  { label: "Open ORCID", hint: "Link", run: () => window.open("https://orcid.org/0009-0006-8828-4272", "_blank") },
+  { label: "Open ResearchGate", hint: "Link", run: () => window.open("https://researchgate.net/profile/Md-Shifaul-Hasan", "_blank") }
+];
+let shown = [], active = 0;
+function renderPalette() {
+  const q = palInput.value.trim().toLowerCase();
+  shown = commands.filter(c => c.label.toLowerCase().includes(q));
+  active = Math.min(active, Math.max(shown.length - 1, 0));
+  palList.innerHTML = "";
+  shown.forEach((c, i) => {
+    const li = document.createElement("li");
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", i === active);
+    li.innerHTML = `${c.label}<span>${c.hint}</span>`;
+    li.addEventListener("click", () => runCommand(c));
+    palList.appendChild(li);
+  });
+}
+function runCommand(c) { palette.close(); c.run(); }
+function openPalette() { palInput.value = ""; active = 0; renderPalette(); palette.showModal(); palInput.focus(); }
+palInput.addEventListener("input", () => { active = 0; renderPalette(); });
+palInput.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { e.preventDefault(); active = Math.min(active + 1, shown.length - 1); renderPalette(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); active = Math.max(active - 1, 0); renderPalette(); }
+  else if (e.key === "Enter" && shown[active]) { e.preventDefault(); runCommand(shown[active]); }
+});
+palette.addEventListener("click", e => { if (e.target === palette) palette.close(); });
+document.getElementById("open-palette").addEventListener("click", openPalette);
+document.addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.open ? palette.close() : openPalette(); }
+  else if (e.key === "/" && !typing && !document.querySelector("dialog[open]")) { e.preventDefault(); openPalette(); }
+});
+
+document.getElementById("save-contact").addEventListener("click", () => {
+  const card = ["BEGIN:VCARD", "VERSION:3.0", "FN:Md. Shifaul Hasan", "N:Hasan;Md. Shifaul;;;", "TITLE:Machine learning researcher and full-stack developer", "EMAIL:" + MY_EMAIL, "URL:https://shifaulhasan.github.io/", "END:VCARD"].join("\r\n");
+  const url = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "Shifaul_Hasan.vcf"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+const shareBtn = document.getElementById("share");
+const shareLabel = shareBtn.innerHTML;
+shareBtn.addEventListener("click", async () => {
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+    else { await navigator.clipboard.writeText(location.href); shareBtn.textContent = "Link copied"; setTimeout(() => { shareBtn.innerHTML = shareLabel; }, 1800); }
+  } catch (err) {}
+});
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".cite");
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.cite); b.textContent = "Copied"; }
+  catch (err) { b.textContent = "Select and copy"; }
+  setTimeout(() => { b.textContent = "Copy citation"; }, 1800);
+});
+
+
+/* card spotlight follows the pointer */
+document.addEventListener("pointermove", e => {
+  const card = e.target.closest(".pub, .project, .edu-card, .cv-card, .about-facts li, .explain, .stat, .conf, .fig-card");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--sx", (e.clientX - r.left) + "px");
+  card.style.setProperty("--sy", (e.clientY - r.top) + "px");
+});
+
+/* tickers */
+(function () {
+  const track = document.getElementById("track");
+  if (!track) return;
+  const list = ["Medical AI", "Computer vision", "Explainable AI", "Deep learning", "Ensemble learning", "Speech emotion recognition", "PyTorch", "TensorFlow", "Laravel", "Django", "Grad-CAM", "HAM10000"];
+  for (let k = 0; k < 2; k++) list.forEach(w => { const s = document.createElement("span"); s.textContent = w; track.appendChild(s); });
+})();
+
+/* hero code card: types itself once, then waits */
+(function () {
+  const pre = document.getElementById("code");
+  if (!pre) return;
+  const S = [
+    ["kw", "class "], ["cl", "Shifaul"], ["tx", "(Researcher, Developer):\n    "],
+    ["tx", "focus = ["], ["st", '"Medical AI"'], ["tx", ", "], ["st", '"Computer Vision"'], ["tx", ", "], ["st", '"Speech AI"'], ["tx", "]\n    "],
+    ["tx", "stack = ["], ["st", '"TensorFlow"'], ["tx", ", "], ["st", '"PyTorch"'], ["tx", ", "], ["st", '"Laravel"'], ["tx", ", "], ["st", '"Django"'], ["tx", "]\n    "],
+    ["tx", "publications = "], ["nm", "3"], ["tx", "\n    "],
+    ["tx", "status = "], ["st", '"Seeking a Master\'s in AI for healthcare"'], ["tx", "\n\n    "],
+    ["kw", "def "], ["fn", "work"], ["tx", "(self):\n        "],
+    ["kw", "while "], ["tx", "self.curious:\n            "],
+    ["tx", "self."], ["fn", "train"], ["tx", "()."], ["fn", "explain"], ["tx", "()  "], ["cm", "# Grad-CAM"], ["tx", "\n            "],
+    ["tx", "self."], ["fn", "build_web_app"], ["tx", "()"]
+  ];
+  const total = S.reduce((a, p) => a + p[1].length, 0);
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function render(n, caret) {
+    let left = n, out = "";
+    for (const [cls, text] of S) {
+      if (left <= 0) break;
+      const part = text.slice(0, left); left -= part.length;
+      out += `<span class="${cls}">${esc(part)}</span>`;
+    }
+    pre.innerHTML = out + (caret ? '<span class="tcaret"></span>' : "");
+  }
+  if (still) { render(total, false); return; }
+  let started = false;
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting || started) return;
+    started = true; o.disconnect();
+    let n = 0;
+    (function step() {
+      n = Math.min(n + 2, total);
+      render(n, true);
+      if (n < total) setTimeout(step, 22);
+    })();
+  }, { threshold: .3 }).observe(pre);
+})();
+
+/* accuracy ring fills when it scrolls into view */
+(function () {
+  const card = document.querySelector(".statcard");
+  if (!card) return;
+  if (still) { card.classList.add("in"); return; }
+  new IntersectionObserver((es, o) => {
+    if (es[0].isIntersecting) { card.classList.add("in"); o.disconnect(); }
+  }, { threshold: .5 }).observe(card);
+})();
+
+
+/* research: reveal new blocks, before/after slider, accuracy bars */
+document.querySelectorAll(".r-stats .stat, .explain, .fig-card, .conf").forEach(el => { el.classList.add("reveal"); reveal.observe(el); });
+
+(function () {
+  const wrap = document.getElementById("cmp");
+  if (!wrap) return;
+  const input = wrap.querySelector("input");
+  const set = v => wrap.style.setProperty("--pos", v + "%");
+  let touched = false;
+  input.addEventListener("input", () => { touched = true; set(input.value); });
+  if (still) return;
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    const t0 = performance.now();
+    (function demo(t) {
+      if (touched) return;
+      const p = Math.min((t - t0) / 2800, 1);
+      const v = Math.round(50 + 32 * Math.sin(p * Math.PI * 2));
+      input.value = v; set(v);
+      if (p < 1) requestAnimationFrame(demo);
+    })(t0);
+  }, { threshold: .6 }).observe(wrap);
+})();
+
+(function () {
+  const chart = document.getElementById("acc-chart");
+  if (!chart) return;
+  new IntersectionObserver((es, o) => {
+    if (es[0].isIntersecting) { chart.classList.add("in"); o.disconnect(); }
+  }, { threshold: .5 }).observe(chart);
+})();
+
+
+/* skill network: languages -> tools -> methods -> work */
+(function () {
+  const svg = document.getElementById("sg");
+  const info = document.getElementById("sg-info");
+  if (!svg || !info) return;
+  const NS = "http://www.w3.org/2000/svg";
+
+  const layers = [
+    { name: "Languages", x: 85, w: 124, color: "#F2B134", nodes: [
+      ["py", "Python", "My main language for deep learning, data handling and scripting."],
+      ["php", "PHP", "Backend language behind my Laravel apps and the expense tracker."],
+      ["js", "JavaScript", "Interactive front ends, such as the task tracker and this portfolio."]
+    ]},
+    { name: "Frameworks and tools", x: 300, w: 150, color: "#2B9BD6", nodes: [
+      ["tf", "TensorFlow", "Used to train the skin lesion models in my thesis work."],
+      ["keras", "Keras", "Fine-tuning EfficientNet backbones and building LSTM models."],
+      ["torch", "PyTorch", "Deep learning framework I work with alongside TensorFlow."],
+      ["np", "NumPy / Pandas", "Data loading, cleaning and feature preparation."],
+      ["django", "Django", "Completed an 80-hour Python (Django) training under the EDGE Project."],
+      ["laravel", "Laravel", "Built the inventory and smart billing system during my internship."],
+      ["mysql", "MySQL", "Database for the billing system, library system and expense tracker."]
+    ]},
+    { name: "Methods", x: 545, w: 190, color: "#3FD0A5", nodes: [
+      ["cnn", "CNN and transfer learning", "Fine-tuned EfficientNet backbones on HAM10000."],
+      ["att", "Attention mechanisms", "Triplet attention (soft, channel and squeeze-excitation) in TASE and HASE."],
+      ["ens", "Ensemble learning", "Stacked ensembles fused by Cohen's Kappa and MCC weighted averaging."],
+      ["gc", "Grad-CAM", "Shows which part of the lesion drives each prediction."],
+      ["lstm", "LSTM", "Sequence model for speech emotion recognition."],
+      ["sp", "Speech processing", "MFCC feature extraction from the RAVDESS recordings."],
+      ["mvc", "MVC architecture", "The structure behind my Laravel and Django apps."],
+      ["db", "Database design", "Schemas for the billing, library and expense systems."]
+    ]},
+    { name: "What I built", x: 855, w: 200, color: "#FF7A52", nodes: [
+      ["skin", "Skin lesion classification", "TASE reached 94.44% and HASE 93.96% on HAM10000. Two papers in Digital Health (SAGE)."],
+      ["speech", "Speech emotion recognition", "LSTM on RAVDESS with about 82% validation accuracy, published by Springer (BIM 2025)."],
+      ["web", "Web applications", "Inventory and smart billing, library management, expense tracker and task apps."]
+    ]}
+  ];
+  const links = [
+    ["py","tf"],["py","keras"],["py","torch"],["py","np"],["py","django"],["php","laravel"],["php","mysql"],["js","laravel"],["js","django"],
+    ["tf","cnn"],["tf","att"],["tf","ens"],["tf","gc"],["keras","cnn"],["keras","att"],["keras","ens"],["keras","lstm"],
+    ["torch","cnn"],["torch","lstm"],["torch","att"],["np","sp"],["np","ens"],
+    ["django","mvc"],["django","db"],["laravel","mvc"],["laravel","db"],["mysql","db"],
+    ["cnn","skin"],["att","skin"],["ens","skin"],["gc","skin"],["lstm","speech"],["sp","speech"],["mvc","web"],["db","web"]
+  ];
+
+  const el = (name, attrs, parent) => {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  const defs = el("defs", {}, svg);
+  const grad = el("linearGradient", { id: "sg-grad", gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 980, y2: 0 }, defs);
+  [["0", "#F2B134"], [".35", "#2B9BD6"], [".7", "#3FD0A5"], ["1", "#FF7A52"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, grad));
+
+  const top = 58, avail = 404, H = 32;
+  const nodes = {}, layerOf = {}, edges = [], out = {}, inn = {};
+  const gEdges = el("g", {}, svg), gNodes = el("g", {}, svg);
+
+  layers.forEach(L => {
+    el("text", { class: "layer-name", x: L.x, y: 26 }, svg).textContent = L.name;
+    L.nodes.forEach(([id, label, desc], i) => {
+      const y = top + avail * (i + .5) / L.nodes.length;
+      const g = el("g", { class: "node", tabindex: 0, role: "button", "aria-label": label + ". " + L.name }, gNodes);
+      el("rect", { x: L.x - L.w / 2, y: y - H / 2, width: L.w, height: H, rx: 16 }, g);
+      el("circle", { cx: L.x - L.w / 2 + 15, cy: y, r: 4, fill: L.color }, g);
+      el("text", { x: L.x + 7, y: y }, g).textContent = label;
+      nodes[id] = { id, label, desc, layer: L.name, x: L.x, y, w: L.w, g };
+      layerOf[id] = L.name; out[id] = []; inn[id] = [];
+    });
+  });
+  links.forEach(([a, b]) => {
+    const A = nodes[a], B = nodes[b];
+    const x1 = A.x + A.w / 2, x2 = B.x - B.w / 2, dx = (x2 - x1) / 2;
+    const p = el("path", { class: "edge", d: `M${x1} ${A.y} C${x1 + dx} ${A.y} ${x2 - dx} ${B.y} ${x2} ${B.y}` }, gEdges);
+    edges.push({ a, b, p }); out[a].push(b); inn[b].push(a);
+  });
+
+  function walk(start, map) {
+    const seen = new Set([start]), q = [start];
+    while (q.length) for (const n of map[q.shift()]) if (!seen.has(n)) { seen.add(n); q.push(n); }
+    return seen;
+  }
+  const defaultInfo = `<div class="sg-title"><b>Hover a skill</b></div><p>Pick a skill, or one of the paths above, to light up what it connects to. Each line is something I have actually used on a project or paper.</p>`;
+  function show(id) {
+    if (!id) {
+      svg.classList.remove("focus");
+      Object.values(nodes).forEach(n => n.g.classList.remove("on", "sel"));
+      edges.forEach(e => e.p.classList.remove("on"));
+      info.innerHTML = defaultInfo;
+      return;
+    }
+    const anc = walk(id, inn), desc = walk(id, out);
+    svg.classList.add("focus");
+    Object.values(nodes).forEach(n => {
+      n.g.classList.toggle("on", anc.has(n.id) || desc.has(n.id));
+      n.g.classList.toggle("sel", n.id === id);
+    });
+    edges.forEach(e => e.p.classList.toggle("on", (anc.has(e.a) && anc.has(e.b)) || (desc.has(e.a) && desc.has(e.b))));
+    const rel = [...anc, ...desc].filter((v, i, a) => v !== id && a.indexOf(v) === i).map(v => `<span>${nodes[v].label}</span>`).join("");
+    const N = nodes[id];
+    info.innerHTML = `<div class="sg-title"><b>${N.label}</b><span>${N.layer}</span></div><p>${N.desc}</p>${rel ? `<div class="sg-rel" aria-label="Connected skills">${rel}</div>` : ""}`;
+  }
+
+  let hovering = false, sticky = "", autoIdx = 0, visible = false;
+  const tabs = [...document.querySelectorAll(".sg-tabs button")];
+  const setTabs = () => tabs.forEach(b => b.classList.toggle("active", b.dataset.path === sticky));
+  const render = () => show(sticky || null);
+  Object.values(nodes).forEach(n => {
+    n.g.addEventListener("pointerenter", () => { hovering = true; show(n.id); });
+    n.g.addEventListener("pointerleave", () => { hovering = false; render(); });
+    n.g.addEventListener("focus", () => show(n.id));
+    n.g.addEventListener("blur", render);
+    n.g.addEventListener("click", () => { sticky = sticky === n.id ? "" : n.id; setTabs(); render(); });
+    n.g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); n.g.dispatchEvent(new Event("click")); } });
+  });
+  tabs.forEach(b => b.addEventListener("click", () => { sticky = b.dataset.path; setTabs(); render(); }));
+
+  render();
+  const tour = ["skin", "py", "speech", "laravel", "web", "tf"];
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(svg);
+  if (!still) setInterval(() => {
+    if (!visible || hovering || sticky || svg.contains(document.activeElement)) return;
+    show(tour[autoIdx++ % tour.length]);
+  }, 3200);
 })();

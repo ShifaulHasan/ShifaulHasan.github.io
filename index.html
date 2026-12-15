@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=29">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top">Shifaul Hasan</a>
     <nav id="menu" aria-label="Main">
+      <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
@@ -45,6 +46,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="tools">
+      <button id="open-palette" class="icon" aria-label="Open command menu (Ctrl+K)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
       <button id="theme" class="icon" aria-label="Switch light or dark theme">◐</button>
       <button id="burger" class="icon burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
@@ -53,6 +55,7 @@
 
 <main id="top">
 <section class="hero" id="hero">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="neural" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap grid">
@@ -77,54 +80,201 @@
       </ul>
       <dl class="facts">
         <div><dt><span data-count="3">3</span></dt><dd>publications</dd></div>
-        <div><dt><span data-count="94.44" data-dec="2">94.44</span>%</dt><dd>best accuracy, HAM10000</dd></div>
+        <div><dt><span data-count="80">80</span></dt><dd>hours of Django training</dd></div>
         <div><dt><span data-count="3.52" data-dec="2">3.52</span></dt><dd>CGPA out of 4.00</dd></div>
       </dl>
     </div>
-    <figure class="photo" id="photo">
-      <div class="ring">
-        <div class="frame">
-          <span class="initials" aria-hidden="true">SH</span>
-          <img src="photo.jpg" alt="Portrait of Md. Shifaul Hasan" width="400" height="400" onerror="this.remove()">
-        </div>
+    <div class="hero-visual" id="hero-visual">
+      <ul class="float-chips" aria-hidden="true">
+        <li style="--x:58%;--y:-5%;--d:0s;--dot:#F2B134">TensorFlow</li>
+        <li style="--x:76%;--y:44%;--d:-1.6s;--dot:#FF7A52">PyTorch</li>
+        <li style="--x:-5%;--y:64%;--d:-3.1s;--dot:#3FD07F">Medical AI</li>
+      </ul>
+      <figure class="codecard">
+        <div class="term-bar"><i></i><i></i><i></i><span>shifaul.py</span></div>
+        <pre id="code" aria-label="Python-style summary: class Shifaul, focus on medical AI, computer vision and speech emotion, three publications, seeking a Master's in AI for healthcare"></pre>
+      </figure>
+      <a class="statcard" href="https://doi.org/10.1177/20552076261462026" target="_blank" rel="noopener">
+        <svg class="ring-svg" viewBox="0 0 90 90" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B9BD6"/><stop offset=".55" stop-color="#3FD0A5"/><stop offset="1" stop-color="#F2B134"/></linearGradient></defs>
+          <circle class="bg" cx="45" cy="45" r="36"/>
+          <circle class="fg" cx="45" cy="45" r="36"/>
+        </svg>
+        <span class="stat-text"><b class="stat-num"><span data-count="94.44" data-dec="2">94.44</span>%</b><span class="stat-lbl">accuracy on HAM10000 skin lesion classification</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <figure class="about-photo">
+      <div class="blob-ring">
+        <div class="blob"><img src="photo.jpg" alt="Portrait of Md. Shifaul Hasan" loading="lazy" onerror="this.remove()"></div>
       </div>
-      <figcaption>Dhaka, Bangladesh</figcaption>
     </figure>
+    <div class="about-copy">
+      <h2>About</h2>
+      <p>I am a Computer Science and Engineering graduate of IUBAT (Bachelor of Computer Science and Engineering, CGPA 3.52/4.00, 2022–2026). My research is deep learning for medical image classification and speech emotion recognition.</p>
+      <p>I have three co-authored publications. As first author, I published the Tri-Path Attention Stacked Ensemble in Digital Health (SAGE), which reached 94.44% accuracy on HAM10000 skin lesion classification with Grad-CAM interpretability. I also co-authored the Hierarchical Attention Stacked Ensemble paper, based on my bachelor's thesis, and an LSTM-based speech emotion recognition paper that was presented at BIM 2025 and published by Springer.</p>
+      <p>Alongside research I build web applications with Laravel and Django. I completed an 80-hour Python (Django) training under the EDGE Project and a web development internship at Bangla Soft Computer, where I built an inventory management and smart billing system with Laravel and MySQL.</p>
+      <p>At school and college I was house captain, a Student Cabinet member and football team captain, and I received the Best Student Performance Award 2018 from the BSB-Cambrian Education Group for my SSC result. At IUBAT I volunteered with the IUBAT IT Society, helping to organise CSE events, workshops and seminars. I am seeking admission to a Master's programme in machine learning, artificial intelligence or data science to continue research in medical image analysis.</p>
+      <ul class="about-facts">
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Based in</span>Dhaka, Bangladesh</li>
+        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span><a href="mailto:shifaulhasantaship@gmail.com">shifaulhasantaship@gmail.com</a></li>
+        <li><i class="fa-solid fa-language" aria-hidden="true"></i><span>Languages</span>Bengali (native), English (IELTS 6.0, CEFR B2)</li>
+        <li><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Research</span>Medical image classification, speech emotion recognition, deep learning</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section id="research">
-  <div class="wrap two">
-    <h2>Research</h2>
-    <div>
-      <p class="intro">My research applies deep learning to medical image analysis and speech emotion recognition, with a focus on reliable, interpretable AI for healthcare. My bachelor's thesis, supervised by Anwar Hossain Efat, led to two publications in Digital Health (SAGE).</p>
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>Research</h2>
+      <p class="sub">3 publications, 1 as first author. Medical image analysis is the focus.</p>
+    </header>
 
-      <article class="pub">
-        <h3>Enhancing skin lesion classification using a Tri-Path Attention Stacked Ensemble architecture with Cohen's Kappa Proportioned Averaging</h3>
-        <p>Hasan, Efat, Bhuiyan &amp; Mansia · Digital Health, 2026</p>
-        <p class="abstract">Developed the Tri-Path Attention Stacked Ensemble (TASE) for 7-class skin lesion classification on HAM10000 (10,015 dermoscopic images). It combines seven fine-tuned EfficientNetV2 backbones with triplet attention (soft, channel and squeeze-excitation) and a new Cohen's Kappa proportioned averaging method that fuses predictions across two ensemble layers while handling class imbalance. Grad-CAM is used for interpretability.</p>
-        <p class="abstract"><b>My role (first author):</b> methodology, software, validation, formal analysis, investigation and the original manuscript draft.</p>
-        <span class="tag">First author</span><span class="tag">94.44% accuracy</span><span class="tag">HAM10000</span>
-        <p><a href="https://doi.org/10.1177/20552076261462026" target="_blank" rel="noopener">doi:10.1177/20552076261462026</a></p>
-      </article>
+    <div class="r-intro">
+      <div class="r-copy">
+        <p>My research applies deep learning to medical image analysis and speech emotion recognition, with a focus on reliable, interpretable AI for healthcare. My bachelor's thesis, supervised by Anwar Hossain Efat, led to two publications in Digital Health (SAGE).</p>
+        <p>As first author I developed TASE: seven fine-tuned EfficientNetV2 backbones with triplet attention, fused by Cohen's Kappa proportioned averaging, with Grad-CAM to check what the model actually looks at. I also co-authored an LSTM speech emotion recognition paper, presented at BIM 2025 and published by Springer.</p>
+        <ul class="topics" aria-label="Research topics">
+          <li>Medical AI</li><li>Deep learning</li><li>Computer vision</li><li>Explainable AI</li><li>Ensemble learning</li><li>Speech emotion recognition</li>
+        </ul>
+        <div class="links-row">
+          <a class="pill-link" href="https://scholar.google.com/citations?user=xDYj4gUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="pill-link" href="https://orcid.org/0009-0006-8828-4272" target="_blank" rel="noopener">ORCID</a>
+          <a class="pill-link" href="https://researchgate.net/profile/Md-Shifaul-Hasan" target="_blank" rel="noopener">ResearchGate</a>
+        </div>
+      </div>
+      <figure class="gradcam fig-card">
+        <div class="cam" id="cam" role="img" aria-label="Skin lesion illustration with a moving lens that reveals a Grad-CAM attention map">
+          <svg class="cam-layer" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="sk" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#E8C3A8"/><stop offset="1" stop-color="#C99677"/></radialGradient>
+              <radialGradient id="ls"><stop offset="0" stop-color="#3B2418"/><stop offset=".7" stop-color="#6B4430"/><stop offset="1" stop-color="#8A5C42" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#sk)"/>
+            <g stroke="#6b4a36" stroke-width=".8" opacity=".35" fill="none"><path d="M40 60q30 10 70-6"/><path d="M300 240q40-20 70 4"/><path d="M60 230q20 14 50 6"/></g>
+            <ellipse cx="205" cy="150" rx="88" ry="68" fill="url(#ls)" transform="rotate(-16 205 150)"/>
+            <ellipse cx="225" cy="165" rx="40" ry="28" fill="#2a170f" opacity=".5" transform="rotate(-16 225 165)"/>
+          </svg>
+          <svg class="cam-layer cam-heat" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="ht"><stop offset="0" stop-color="#E4572E" stop-opacity=".95"/><stop offset=".35" stop-color="#F2B134" stop-opacity=".7"/><stop offset=".65" stop-color="#3FA796" stop-opacity=".45"/><stop offset="1" stop-color="#2B6CB0" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="#0b1c24" opacity=".22"/>
+            <ellipse cx="195" cy="145" rx="125" ry="98" fill="url(#ht)" transform="rotate(-16 195 145)"/>
+            <ellipse cx="290" cy="212" rx="60" ry="46" fill="url(#ht)" opacity=".5"/>
+          </svg>
+          <span class="lens" aria-hidden="true"></span>
+          <b class="cam-tag">Explainability lens</b>
+        </div>
+        <figcaption>Move your cursor over the lesion. Inside the lens, warm colours mark the regions that pushed the model's decision most, the idea behind Grad-CAM. Illustration for this site, not a patient image.</figcaption>
+      </figure>
+    </div>
 
-      <article class="pub">
-        <h3>Hierarchical attention stacked ensemble with Matthews-correlation-coefficient weighted averaging: a novel framework for skin lesion classification</h3>
-        <p>Bhuiyan, Efat, Hasan &amp; Mansia · Digital Health, 2026</p>
-        <p class="abstract">Proposed the Hierarchical Attention Stacked Ensemble (HASE) for 7-class skin lesion classification on HAM10000, based on my bachelor's thesis. The framework combines several EfficientNetV1 backbones using independent, serial and parallel stacking with triplet attention, and fuses predictions with multi-level Matthews-correlation-coefficient weighted averaging. Grad-CAM is used for interpretability.</p>
-        <p class="abstract"><b>My role (co-author):</b> software, investigation, formal analysis, and manuscript review and editing.</p>
-        <span class="tag">Co-author</span><span class="tag">93.96% accuracy</span><span class="tag">HAM10000</span>
-        <p><a href="https://doi.org/10.1177/20552076261433750" target="_blank" rel="noopener">doi:10.1177/20552076261433750</a></p>
-      </article>
+    <div class="explain">
+      <div class="ex-copy">
+        <span class="badge">Explainable AI</span>
+        <h3>See what the model sees</h3>
+        <p>Drag the handle. On the left is the image the network receives. On the right is a Grad-CAM style attention map, where warm colours mark the regions that pushed the decision most. I use it to confirm that a classifier focuses on the lesion itself and not on skin texture or other artefacts.</p>
+        <p class="fine">Illustration made for this site, not a patient image.</p>
+      </div>
+      <div class="cmp" id="cmp" style="--pos:50%">
+        <svg class="cam-layer" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="sk2" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#E8C3A8"/><stop offset="1" stop-color="#C99677"/></radialGradient>
+            <radialGradient id="ls2"><stop offset="0" stop-color="#3B2418"/><stop offset=".72" stop-color="#5E3B29"/><stop offset="1" stop-color="#8A5C42" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#sk2)"/>
+          <g stroke="#6b4a36" stroke-width=".9" opacity=".4" fill="none"><path d="M30 70q40 14 90-8"/><path d="M290 250q50-24 90 6"/><path d="M50 240q26 16 60 6"/><path d="M320 60q24 18 50 4"/></g>
+          <ellipse cx="195" cy="150" rx="92" ry="70" fill="url(#ls2)" transform="rotate(-18 195 150)"/>
+          <ellipse cx="240" cy="178" rx="46" ry="32" fill="url(#ls2)" transform="rotate(-6 240 178)"/>
+          <ellipse cx="170" cy="120" rx="40" ry="26" fill="url(#ls2)" transform="rotate(30 170 120)"/>
+        </svg>
+        <svg class="cam-layer cmp-heat" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="sk3" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#E8C3A8"/><stop offset="1" stop-color="#C99677"/></radialGradient>
+            <radialGradient id="ls3"><stop offset="0" stop-color="#3B2418"/><stop offset=".72" stop-color="#5E3B29"/><stop offset="1" stop-color="#8A5C42" stop-opacity="0"/></radialGradient>
+            <radialGradient id="ht2"><stop offset="0" stop-color="#E4572E" stop-opacity=".95"/><stop offset=".3" stop-color="#F2B134" stop-opacity=".8"/><stop offset=".6" stop-color="#3FA796" stop-opacity=".5"/><stop offset="1" stop-color="#2B6CB0" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#sk3)"/>
+          <g stroke="#6b4a36" stroke-width=".9" opacity=".4" fill="none"><path d="M30 70q40 14 90-8"/><path d="M290 250q50-24 90 6"/><path d="M50 240q26 16 60 6"/><path d="M320 60q24 18 50 4"/></g>
+          <ellipse cx="195" cy="150" rx="92" ry="70" fill="url(#ls3)" transform="rotate(-18 195 150)"/>
+          <ellipse cx="240" cy="178" rx="46" ry="32" fill="url(#ls3)" transform="rotate(-6 240 178)"/>
+          <ellipse cx="170" cy="120" rx="40" ry="26" fill="url(#ls3)" transform="rotate(30 170 120)"/>
+          <ellipse cx="205" cy="150" rx="118" ry="92" fill="url(#ht2)" transform="rotate(-18 205 150)"/>
+          <ellipse cx="300" cy="215" rx="52" ry="40" fill="url(#ht2)" opacity=".45"/>
+        </svg>
+        <span class="cmp-line" aria-hidden="true"></span>
+        <span class="cmp-knob" aria-hidden="true"></span>
+        <b class="cmp-tag l">Original</b><b class="cmp-tag r">Attention map</b>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Compare the original image with the Grad-CAM attention map">
+      </div>
+    </div>
 
-      <article class="pub">
-        <h3>Emotion recognition from speech using LSTM-based deep learning model</h3>
-        <p>Bhuiyan, Imran, Rony, Anni &amp; Hasan · Published by Springer, presented at BIM 2025, Dhaka International University</p>
-        <p class="abstract">Co-authored a speech emotion recognition study using an LSTM-based model with MFCC features from the RAVDESS dataset, classifying emotions such as happiness, sadness, anger and calmness (about 82% validation accuracy). Presented at the 3rd International Conference on Big Data, IoT and Machine Learning (25–27 September 2025) and now published by Springer. <a href="#certificates">See the presentation certificate</a>.</p>
-        <p class="abstract"><b>My role (co-author):</b> worked on the LSTM model as part of the team.</p>
-        <span class="tag">Co-author</span><span class="tag">Published, Springer</span><span class="tag">LSTM</span><span class="tag">RAVDESS</span>
-        <p><a href="https://link.springer.com/chapter/10.1007/978-3-032-15346-3_32" target="_blank" rel="noopener">Read on Springer ↗</a> · <a href="https://doi.org/10.1007/978-3-032-15346-3_32" target="_blank" rel="noopener">doi:10.1007/978-3-032-15346-3_32</a></p>
-      </article>
+    <div class="r-stats">
+      <div class="stat"><b data-count="3">3</b><span>Publications</span></div>
+      <div class="stat"><b data-count="2">2</b><span>Journal articles</span></div>
+      <div class="stat"><b data-count="1">1</b><span>Conference paper</span></div>
+      <div class="stat chart" id="acc-chart">
+        <h4>Reported accuracy</h4>
+        <div class="bar-row"><span>TASE</span><i style="--v:94.44%"></i><em>94.44%</em></div>
+        <div class="bar-row"><span>HASE</span><i style="--v:93.96%"></i><em>93.96%</em></div>
+        <div class="bar-row"><span>LSTM</span><i style="--v:82%"></i><em>~82%</em></div>
+        <small>Skin lesions: HAM10000. Speech: RAVDESS, validation.</small>
+      </div>
+    </div>
+
+    <h3 class="sub-h">TASE pipeline</h3>
+    <figure class="terminal">
+      <div class="term-bar"><i></i><i></i><i></i><span>tase_pipeline.py</span></div>
+      <pre id="term" aria-label="Animated summary of the TASE pipeline"></pre>
+    </figure>
+
+    <h3 class="sub-h">Publications</h3>
+
+    <article class="pub">
+      <div class="pub-top"><span class="yr">2026</span><span class="kind">Journal article</span><span class="kind me">First author</span></div>
+      <h3>Enhancing skin lesion classification using a Tri-Path Attention Stacked Ensemble architecture with Cohen's Kappa Proportioned Averaging</h3>
+      <p class="authors"><b>Hasan, M. S.</b>, Efat, A. H., Bhuiyan, J. A., &amp; Mansia, F. M. · <i>Digital Health</i>, 12</p>
+      <p class="abstract">Developed the Tri-Path Attention Stacked Ensemble (TASE) for 7-class skin lesion classification on HAM10000 (10,015 dermoscopic images). It combines seven fine-tuned EfficientNetV2 backbones with triplet attention (soft, channel and squeeze-excitation) and a new Cohen's Kappa proportioned averaging method that fuses predictions across two ensemble layers while handling class imbalance. Grad-CAM is used for interpretability.</p>
+      <p class="abstract"><b>My role (first author):</b> methodology, software, validation, formal analysis, investigation and the original manuscript draft.</p>
+      <span class="tag">94.44% accuracy</span><span class="tag">HAM10000</span><span class="tag">Grad-CAM</span>
+      <div class="pub-links"><a class="pill-link sm" href="https://doi.org/10.1177/20552076261462026" target="_blank" rel="noopener">DOI</a> <button type="button" class="chip cite" data-cite="Hasan, M. S., Efat, A. H., Bhuiyan, J. A., &amp; Mansia, F. M. (2026). Enhancing skin lesion classification using a Tri-Path Attention Stacked Ensemble architecture with Cohen's Kappa Proportioned Averaging. Digital Health, 12. https://doi.org/10.1177/20552076261462026">Copy citation</button></div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-top"><span class="yr">2026</span><span class="kind">Journal article</span><span class="kind me">Co-author</span></div>
+      <h3>Hierarchical attention stacked ensemble with Matthews-correlation-coefficient weighted averaging: a novel framework for skin lesion classification</h3>
+      <p class="authors">Bhuiyan, J. A., Efat, A. H., <b>Hasan, M. S.</b>, &amp; Mansia, F. M. · <i>Digital Health</i>, 12</p>
+      <p class="abstract">Proposed the Hierarchical Attention Stacked Ensemble (HASE) for 7-class skin lesion classification on HAM10000, based on my bachelor's thesis. The framework combines several EfficientNetV1 backbones using independent, serial and parallel stacking with triplet attention, and fuses predictions with multi-level Matthews-correlation-coefficient weighted averaging. Grad-CAM is used for interpretability.</p>
+      <p class="abstract"><b>My role (co-author):</b> software, investigation, formal analysis, and manuscript review and editing.</p>
+      <span class="tag">93.96% accuracy</span><span class="tag">HAM10000</span><span class="tag">Grad-CAM</span>
+      <div class="pub-links"><a class="pill-link sm" href="https://doi.org/10.1177/20552076261433750" target="_blank" rel="noopener">DOI</a> <button type="button" class="chip cite" data-cite="Bhuiyan, J. A., Efat, A. H., Hasan, M. S., &amp; Mansia, F. M. (2026). Hierarchical attention stacked ensemble with Matthews-correlation-coefficient weighted averaging: A novel framework for skin lesion classification. Digital Health, 12. https://doi.org/10.1177/20552076261433750">Copy citation</button></div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-top"><span class="yr">2026</span><span class="kind">Conference paper</span><span class="kind me">Co-author</span></div>
+      <h3>Emotion recognition from speech using LSTM-based deep learning model</h3>
+      <p class="authors">Bhuiyan, J. A., Imran, F., Rony, I. A., Anni, F. A., &amp; <b>Hasan, M. S.</b> · <i>BIM 2025, Springer</i></p>
+      <p class="abstract">Co-authored a speech emotion recognition study using an LSTM-based model with MFCC features from the RAVDESS dataset, classifying emotions such as happiness, sadness, anger and calmness (about 82% validation accuracy). Presented at the 3rd International Conference on Big Data, IoT and Machine Learning (25–27 September 2025) and now published by Springer.</p>
+      <p class="abstract"><b>My role (co-author):</b> worked on the LSTM model as part of the team.</p>
+      <span class="tag">Published, Springer</span><span class="tag">LSTM</span><span class="tag">RAVDESS</span>
+      <div class="pub-links"><a class="pill-link sm" href="https://link.springer.com/chapter/10.1007/978-3-032-15346-3_32" target="_blank" rel="noopener">Springer</a> <a class="pill-link sm" href="https://doi.org/10.1007/978-3-032-15346-3_32" target="_blank" rel="noopener">DOI</a> <button type="button" class="chip cite" data-cite="Bhuiyan, J. A., Imran, F., Rony, I. A., Anni, F. A., &amp; Hasan, M. S. (2026). Emotion recognition from speech using LSTM-based deep learning model. In 3rd International Conference on Big Data, IoT and Machine Learning (BIM 2025). Springer. https://doi.org/10.1007/978-3-032-15346-3_32">Copy citation</button></div>
+    </article>
+
+    <h3 class="sub-h">Conferences and talks</h3>
+    <div class="conf">
+      <span class="badge">Paper presenter · 25–27 September 2025</span>
+      <h4>Emotion recognition from speech using LSTM-based deep learning model (Paper ID 453)</h4>
+      <p>3rd International Conference on Big Data, IoT and Machine Learning (BIM 2025), Dhaka International University, Bangladesh.</p>
+      <p><a href="#certificates">See the presentation certificate</a></p>
     </div>
   </div>
 </section>
@@ -189,6 +339,7 @@
     <h2>Experience</h2>
     <div class="timeline">
       <div class="item"><h3>Web development intern, Bangla Soft Computer</h3><div class="meta">1 October 2025 – 13 January 2026</div><p>Built the inventory management and smart billing system with Laravel and MySQL. Rated excellent for performance and conduct. <a href="#certificates">See the certificate</a>.</p></div>
+      <div class="item"><h3>Volunteer, IUBAT IT Society (IITS)</h3><div class="meta">12 April 2022 – 4 April 2026</div><p>Helped organise CSE events, technical workshops and seminars, including logistics and participant coordination.</p></div>
       <div class="item"><h3>Private tutor</h3><div class="meta">2022 – 2024</div><p>Taught students one-to-one, explaining lessons clearly and patiently.</p></div>
     </div>
   </div>
@@ -199,7 +350,7 @@
     <h2 class="center">Education</h2>
     <div class="edu-grid">
       <article class="edu-card">
-        <h3>Bachelor of Computer Science and Engineering (BCSE)</h3>
+        <h3 class="degree">Bachelor of Computer Science and Engineering (BCSE)</h3>
         <p class="school">IUBAT – International University of Business Agriculture and Technology</p>
         <p class="meta">5 December 2021 – 4 April 2026 · Dhaka</p>
         <p class="gpa">CGPA: 3.52 / 4.00</p>
@@ -246,8 +397,25 @@
 </section>
 
 <section id="skills">
-  <div class="wrap two">
-    <h2>Skills</h2>
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>Skills</h2>
+      <p class="sub">Languages feed tools, tools feed methods, and methods lead to the work I have built.</p>
+    </header>
+    <div class="sg-card">
+      <div class="sg-top">
+        <h3>Skill network</h3>
+        <div class="sg-tabs" role="group" aria-label="Show a path through the network">
+          <button type="button" class="active" data-path="">All skills</button>
+          <button type="button" data-path="skin">Skin lesions</button>
+          <button type="button" data-path="speech">Speech emotion</button>
+          <button type="button" data-path="web">Web apps</button>
+        </div>
+      </div>
+      <div class="sg-scroll"><svg id="sg" class="sg" viewBox="0 0 980 480" role="group" aria-label="Skill network graph. Use Tab to move between skills."></svg></div>
+      <div class="sg-info" id="sg-info" aria-live="polite"></div>
+    </div>
+    <details class="all-skills"><summary>See all skills as a list</summary>
     <dl class="skills">
       <dt>Programming</dt><dd><span>Python</span><span>C</span><span>C++</span><span>Java</span><span>PHP</span><span>JavaScript</span></dd>
       <dt>AI &amp; deep learning</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>CNN</span><span>LSTM</span><span>Transfer learning</span><span>Supervised learning</span><span>Classification</span><span>Attention mechanisms</span><span>Ensemble learning</span><span>Pandas</span><span>NumPy</span><span>Speech processing</span></dd>
@@ -256,6 +424,7 @@
       <dt>Databases &amp; tools</dt><dd><span>MySQL</span><span>Database design</span><span>Git</span><span>GitHub</span><span>Kaggle</span><span>Jupyter Notebook</span><span>Google Colab</span><span>Visual Studio Code</span></dd>
       <dt>Technical communication</dt><dd><span>LaTeX</span><span>Microsoft Word</span><span>PowerPoint</span><span>Excel</span></dd>
     </dl>
+    </details>
   </div>
 </section>
 </main>
@@ -298,6 +467,7 @@
         <p id="form-status" class="status" role="status" aria-live="polite"></p>
       </form>
       <p class="mail"><span class="mail-ic" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span><a id="email" href="mailto:shifaulhasantaship@gmail.com">shifaulhasantaship@gmail.com</a> <button id="copy" class="chip">Copy email</button></p>
+      <p class="mini-actions"><button type="button" class="chip" id="save-contact"><i class="fa-solid fa-address-card" aria-hidden="true"></i> Save my contact</button> <button type="button" class="chip" id="share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share this site</button></p>
       <ul class="social">
         <li><a class="b-email" href="mailto:shifaulhasantaship@gmail.com"><span class="ic"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>Email</a></li>
         <li><a class="b-orcid" href="https://orcid.org/0009-0006-8828-4272" target="_blank" rel="noopener"><span class="ic"><i class="fa-brands fa-orcid" aria-hidden="true"></i></span>ORCID</a></li>
@@ -333,7 +503,14 @@
   <button class="lb-close icon" type="button" aria-label="Close image">✕</button>
   <img alt="">
 </dialog>
+<dialog id="palette" class="modal pal" aria-label="Command menu">
+  <div class="pal-box">
+    <input id="pal-input" type="text" placeholder="Search sections, links and actions" autocomplete="off" aria-label="Search commands">
+    <ul id="pal-list" role="listbox"></ul>
+    <p class="pal-hint">Up and down to move · Enter to open · Esc to close</p>
+  </div>
+</dialog>
 <button class="to-top" id="top-btn" aria-label="Back to top">↑</button>
-<script src="script.js?v=22"></script>
+<script src="script.js?v=29"></script>
 </body>
 </html>
