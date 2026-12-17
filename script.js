@@ -1,12 +1,5 @@
 const W = "http://www.banglasoftcomputer.com";
 const CERTS = [
-  { cat:"course", file:"structuring-article-correctly-certificate", title:"Structuring your article correctly", issuer:"Elsevier Researcher Academy",
-    meta:"15 December 2026 · Online module",
-    desc:"Certificate of completion for the online module on structuring a research article correctly.",
-    links:[] },
-  { cat:"course", file:"using-generative-ai-manuscript-preparation-certificate", title:"Using Generative AI in Manuscript Preparation", issuer:"Elsevier Researcher Academy",
-    meta:"2 November 2026 · Online module",
-    desc:"Certificate of completion for the online module on using generative AI in manuscript preparation, presented by Dr. Inez van Korlaar.", links:[] },
   { cat:"work", file:"internship-bangla-soft-computer-redacted", title:"Web development internship certificate", issuer:"Bangla Soft Computer",
     meta:"1 October 2025 – 13 January 2026 · issued 13 January 2026",
     desc:"Completed a web development internship as a Web Developer, building an inventory management and smart billing system. Performance and conduct rated excellent, with good communication skills and the ability to work independently and in a team.",
@@ -15,37 +8,40 @@ const CERTS = [
     meta:"25–27 September 2025 · Certificate of appreciation",
     desc:"Presented the paper \"Emotion Recognition from Speech Using LSTM-Based Deep Learning Model\" (Paper ID 453) with my co-authors at the 3rd International Conference on Big Data, IoT and Machine Learning, held at Dhaka International University. The conference was organised by Dhaka International University, the Bangladesh Computer Society and CIC, with Springer as publication partner, and the paper is now published by Springer.",
     links:[["https://link.springer.com/chapter/10.1007/978-3-032-15346-3_32","Read the paper on Springer ↗"]] },
+  { cat:"course", file:"python-django-edge", title:"Python (Django) training", issuer:"Jagannath University CSE · EDGE Project, Bangladesh Computer Council (ICT Division)",
+    meta:"Nov 2024 – Jun 2025 · 80 hours · issued 22 July 2025",
+    desc:"Completed an 80-hour training on web development with Python and Django, conducted by the Department of CSE, Jagannath University under the EDGE Project.",
+    serial:["Serial no.","EDGE-DSTS-106-2630-00016"], links:[["https://training.edge.gov.bd/certificate-validation","Verify online ↗"]] },
+  { cat:"course", file:"machine-learning-simplilearn", title:"Machine Learning course completion", issuer:"Simplilearn SkillUp", meta:"7 April 2025",
+    desc:"Foundational training in machine learning algorithms and concepts.",
+    serial:["Certificate code","8153159"], links:[["https://www.simplilearn.com/contact-us","Contact Simplilearn to verify ↗"]] },
   { cat:"event", title:"Project showcase, IUBAT IGNITRON 25.1", issuer:"Department of EEE and IUBAT Robotics Club, IUBAT",
     meta:"1 August 2025 · Certificate of participation",
     desc:"Presented the group project Automatic Railway Gate Control System in the Project Showcasing segment of IUBAT IGNITRON 25.1.",
     img:"IUBAT_IGNITRON_Certificate.jpeg", pdf:"IUBAT_IGNITRON_Certificate.pdf", links:[],
     demo:{ title:"Automatic Railway Gate Control System", image:"projects/railway-gate-control.jpg", video:"projects/railway-gate-control-demo.mp4" } },
-  { cat:"course", file:"python-django-edge", title:"Python (Django) training", issuer:"Jagannath University CSE · EDGE Project, Bangladesh Computer Council (ICT Division)",
-    meta:"Nov 2024 – Jun 2025 · 80 hours · issued 22 July 2025",
-    desc:"Completed an 80-hour training on web development with Python and Django, conducted by the Department of CSE, Jagannath University under the EDGE Project.",
-    serial:["Serial no.","EDGE-DSTS-106-2630-00016"], links:[["https://training.edge.gov.bd/certificate-validation","Verify online ↗"]] },
   { cat:"course", file:"python-coder-kaggle", title:"Python Coder badge", issuer:"Kaggle", meta:"15 April 2025",
     desc:"Badge for proficiency in core Python programming concepts.", pdf:false,
     links:[["https://www.kaggle.com/certification/badges/mdshifaulhasan/30","Verify on Kaggle ↗"]] },
-  { cat:"course", file:"machine-learning-simplilearn", title:"Machine Learning course completion", issuer:"Simplilearn SkillUp", meta:"7 April 2025",
-    desc:"Foundational training in machine learning algorithms and concepts.",
-    serial:["Certificate code","8153159"], links:[["https://www.simplilearn.com/contact-us","Contact Simplilearn to verify ↗"]] },
   { cat:"course", file:"ai-for-beginners-hp-life", title:"AI for Beginners", issuer:"HP LIFE (HP Foundation)", meta:"20 March 2025",
     desc:"Key AI concepts and applications, why data matters for AI, how businesses use it, and its ethical implications.",
     serial:["Serial no.","2fb18610-49d1-444d-ac22-1fa7f68e7610"], links:[["https://www.life-global.org/certificate/2fb18610-49d1-444d-ac22-1fa7f68e7610","Verify online ↗"]] },
+  { cat:"course", file:"ostad-data-science-fundamentals", title:"Data Science Fundamentals", issuer:"Ostad", meta:"Certificate of completion",
+    desc:"Course completion certificate in data science fundamentals.", serial:["Certificate ID","C23947"], links:[] },
+  { cat:"course", file:"data-analysis-excel-futurenation", title:"Data Analysis with Excel", issuer:"FutureNation (Grameenphone and UNDP initiative)", meta:"17 March 2025",
+    desc:"Data analysis, data manipulation and reporting using Microsoft Excel.", links:[] },
+  { cat:"course", file:"structuring-article-correctly-certificate", title:"Structuring your article correctly", issuer:"Elsevier Researcher Academy",
+    meta:"15 December 2026 · Online module",
+    desc:"Certificate of completion for the online module on structuring a research article correctly.",
+    links:[] },
+  { cat:"course", file:"using-generative-ai-manuscript-preparation-certificate", title:"Using Generative AI in Manuscript Preparation", issuer:"Elsevier Researcher Academy",
+    meta:"2 November 2026 · Online module",
+    desc:"Certificate of completion for the online module on using generative AI in manuscript preparation, presented by Dr. Inez van Korlaar.", links:[] },
   { cat:"course", title:"How to write an abstract and improve your article", issuer:"Elsevier Researcher Academy", meta:"18 March 2025 · 40-minute online module",
     desc:"Certificate of completion for the online module on writing an abstract and improving an article, presented by Hannah Foreman.",
     img:"Researcher Academy_Certificate.jpeg", pdf:"Researcher Academy_Certificate.pdf", links:[] },
-  { cat:"course", file:"data-analysis-excel-futurenation", title:"Data Analysis with Excel", issuer:"FutureNation (Grameenphone and UNDP initiative)", meta:"17 March 2025",
-    desc:"Data analysis, data manipulation and reporting using Microsoft Excel.", links:[] },
-  { cat:"course", file:"ostad-data-science-fundamentals", title:"Data Science Fundamentals", issuer:"Ostad", meta:"Certificate of completion",
-    desc:"Course completion certificate in data science fundamentals.", serial:["Certificate ID","C23947"], links:[] },
   { cat:"course", file:"ostad-product-management-basics", title:"Basics of Product Management", issuer:"Ostad", meta:"Certificate of completion",
     desc:"Course completion certificate in the basics of product management.", serial:["Certificate ID","C23948"], links:[] },
-  { cat:"event", file:"southeast award", title:"Online Meritorious Student Felicitation 2020", issuer:"Southeast University, Dhaka",
-    meta:"26 June 2021 · Certificate of participation",
-    desc:"Took part in the online felicitation programme for meritorious students (Kriti Shikkharthi Sangbardhana 2020) organised by Southeast University. The certificate is signed by the Director of Branding, Communication and Public Relations, the Adviser of the Southeast University Trust and the Vice Chancellor.",
-    links:[] },
   { cat:"award", file:"best-student-certificate", title:"Best Student Performance Award 2018", issuer:"BSB-Cambrian Education Group",
     meta:"2018 · Certificate of Merit",
     desc:"Awarded a Certificate of Merit for outstanding performance with GPA 5.00 in the SSC Examination 2018. Signed by the Vice Chairman and the Chairman of the BSB-Cambrian Education Group.",
@@ -53,6 +49,10 @@ const CERTS = [
   { cat:"award", file:"school sports", title:"SCHOOL AND MADRASA SUMMER SPORTS COMPETITION, FOOTBALL", issuer:"National School and Madrasa Sports Committee · Nawabganj Upazila, Dinajpur",
     meta:"Upazila level · Football (boys) · Second position · Team captain",
     desc:"Led the Daudpur High School football team as captain and secured second position in the upazila-level national school and madrasa summer sports competition, held in Nawabganj, Dinajpur. The certificate recognises the team's achievement in the boys' football event.",
+    links:[] },
+  { cat:"event", file:"southeast award", title:"Online Meritorious Student Felicitation 2020", issuer:"Southeast University, Dhaka",
+    meta:"26 June 2021 · Certificate of participation",
+    desc:"Took part in the online felicitation programme for meritorious students (Kriti Shikkharthi Sangbardhana 2020) organised by Southeast University. The certificate is signed by the Director of Branding, Communication and Public Relations, the Adviser of the Southeast University Trust and the Vice Chancellor.",
     links:[] }
 ];
 const CAT_NAMES = { all:"All", work:"Work", course:"Courses", event:"Events", award:"Awards" };
@@ -435,7 +435,7 @@ document.addEventListener("keydown", e => {
 });
 
 document.getElementById("save-contact").addEventListener("click", () => {
-  const card = ["BEGIN:VCARD", "VERSION:3.0", "FN:Md. Shifaul Hasan", "N:Hasan;Md. Shifaul;;;", "TITLE:Machine learning researcher and full-stack developer", "EMAIL:" + MY_EMAIL, "URL:https://shifaulhasan.github.io/", "END:VCARD"].join("\r\n");
+  const card = ["BEGIN:VCARD", "VERSION:3.0", "FN:Md. Shifaul Hasan", "N:Hasan;Md. Shifaul;;;", "TITLE:Machine learning researcher and full-stack developer", "EMAIL;TYPE=INTERNET,PREF:" + MY_EMAIL, "EMAIL;TYPE=INTERNET:22103114@iubat.edu", "TEL;TYPE=CELL:+8801710037283", "URL:https://shifaulhasan.github.io/", "END:VCARD"].join("\r\n");
   const url = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
   const a = document.createElement("a");
   a.href = url; a.download = "Shifaul_Hasan.vcf"; a.click();
