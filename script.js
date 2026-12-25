@@ -23,6 +23,10 @@ const CERTS = [
   { cat:"course", file:"python-coder-kaggle", title:"Python Coder badge", issuer:"Kaggle", meta:"15 April 2025",
     desc:"Badge for proficiency in core Python programming concepts.", pdf:false,
     links:[["https://www.kaggle.com/certification/badges/mdshifaulhasan/30","Verify on Kaggle ↗"]] },
+  { cat:"course", file:"Generative AI Essentials Using LLMs to Work with Data", title:"Generative AI Essentials: Using LLMs to Work with Data", issuer:"IBM SkillsBuild",
+    meta:"17 December 2026 · Certificate of completion",
+    desc:"Completed the IBM SkillsBuild course Generative AI Essentials: Using LLMs to Work with Data.",
+    links:[["https://www.credly.com/go/aQ8ouAR8","Verify on Credly ↗"]] },
   { cat:"course", file:"ai-for-beginners-hp-life", title:"AI for Beginners", issuer:"HP LIFE (HP Foundation)", meta:"20 March 2025",
     desc:"Key AI concepts and applications, why data matters for AI, how businesses use it, and its ethical implications.",
     serial:["Serial no.","2fb18610-49d1-444d-ac22-1fa7f68e7610"], links:[["https://www.life-global.org/certificate/2fb18610-49d1-444d-ac22-1fa7f68e7610","Verify online ↗"]] },
@@ -275,6 +279,8 @@ document.addEventListener("click", async e => {
 (function () {
   const cv = document.getElementById("neural");
   if (!cv) return;
+  /* the canvas is hidden by the current theme, so skip the animation and save CPU */
+  if (getComputedStyle(cv).display === "none") return;
   const ctx = cv.getContext("2d");
   let w, h, nodes = [], mouse = { x: -999, y: -999 }, color = [43, 108, 176], running = true;
   const hexToRgb = s => { s = s.trim().replace("#", ""); if (s.length === 3) s = s.replace(/./g, "$&$&"); const n = parseInt(s, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
@@ -390,7 +396,7 @@ document.addEventListener("click", async e => {
 const palette = document.getElementById("palette");
 const palInput = document.getElementById("pal-input");
 const palList = document.getElementById("pal-list");
-const sectionNames = { research: "Research", projects: "Projects", experience: "Experience", education: "Education", certificates: "Certificates", skills: "Skills", cv: "CV", contact: "Contact" };
+const sectionNames = { about: "About", research: "Research", projects: "Projects", experience: "Experience", education: "Education", certificates: "Certificates", skills: "Skills", cv: "CV", contact: "Contact" };
 const commands = [
   ...Object.keys(sectionNames).map(id => ({ label: "Go to " + sectionNames[id], hint: "Section", run: () => { location.hash = "#" + id; } })),
   { label: "Switch light or dark theme", hint: "Action", run: () => document.getElementById("theme").click() },
